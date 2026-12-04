@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sk Saifur Rahaman | Portfolio</title>
+    <meta name="description" content="Portfolio of Sk Saifur Rahaman — Electrical & Computer Engineering student, Full-Stack Web Developer, and Google Student Ambassador.">
+
+    <!-- Font Awesome 6.5.2 (supports X icon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --bg-elevated: rgba(255, 255, 255, 0.82);
+            --card: rgba(255, 255, 255, 0.9);
+            --card-solid: #ffffff;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --border: rgba(15, 23, 42, 0.09);
+            --accent: #059669;
+            --accent-hover: #047857;
+            --accent-soft: rgba(16, 185, 129, 0.12);
+            --accent-border: rgba(16, 185, 129, 0.35);
+            --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 20px 40px -14px rgba(15, 23, 42, 0.14);
+            --input-bg: #f1f5f9;
+            --danger: #dc2626;
+            --blob-1: rgba(16, 185, 129, 0.16);
+            --blob-2: rgba(56, 189, 248, 0.14);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b1120;
+            --bg-elevated: rgba(15, 23, 42, 0.84);
+            --card: rgba(30, 41, 59, 0.65);
+            --card-solid: #111827;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: rgba(148, 163, 184, 0.16);
+            --accent: #10b981;
+            --accent-hover: #34d399;
+            --accent-soft: rgba(16, 185, 129, 0.14);
+            --accent-border: rgba(16, 185, 129, 0.4);
+            --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+            --shadow-hover: 0 22px 44px -14px rgba(0, 0, 0, 0.65);
+            --input-bg: #0f172a;
+            --danger: #f87171;
+            --blob-1: rgba(16, 185, 129, 0.14);
+            --blob-2: rgba(59, 130, 246, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Subtle Ambient Blobs */
+        .ambient-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .blob-1 {
+            width: 380px;
+            height: 380px;
+            top: -100px;
+            left: -80px;
+            background: var(--blob-1);
+        }
+
+        .blob-2 {
+            width: 420px;
+            height: 420px;
+            bottom: -120px;
+            right: -100px;
+            background: var(--blob-2);
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--bg-elevated);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent-border);
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .workspace-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: 12px;
+            border: 1px solid var(--accent-border);
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .workspace-pill:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        /* Mobile Drawer */
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            padding: 14px 24px 20px;
+            background: var(--card-solid);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 10px 12px;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .mobile-menu a:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 138px 0 88px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.85fr);
+            gap: 44px;
+            align-items: center;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            color: var(--accent);
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-soft);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.35rem, 5vw, 3.65rem);
+            font-weight: 800;
+            line-height: 1.12;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-desc {
+            font-size: 1.06rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin-bottom: 30px;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .btn-primary, .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.94rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 10px 24px -10px var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-border);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .hero-socials {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .hero-socials a {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .hero-socials a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Profile / Snapshot Card */
+        .hero-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(12px);
+        }
+
+        .avatar-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .avatar-monogram {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--accent), #0284c7);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .avatar-meta h3 {
+            font-size: 1.1rem;
+            margin-bottom: 2px;
+        }
+
+        .avatar-meta p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .snapshot-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .snapshot-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: var(--input-bg);
+            font-size: 0.88rem;
+        }
+
+        .snapshot-item i {
+            color: var(--accent);
+            width: 18px;
+            text-align: center;
+        }
+
+        /* Section Common */
+        section.portfolio-section {
+            padding: 78px 0;
+        }
+
+        .section-head {
+            margin-bottom: 36px;
+        }
+
+        .section-kicker {
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: clamp(1.65rem, 3vw, 2.25rem);
+            font-weight: 800;
+        }
+
+        .section-sub {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-top: 8px;
+            font-size: 0.98rem;
+        }
+
+        /* Glass / Editorial Cards */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 26px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-border);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Bento About Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .bento-bio { grid-column: span 7; }
+        .bento-highlight { grid-column: span 5; }
+        .bento-stat { grid-column: span 4; }
+
+        .stat-num {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-group h3 {
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-group h3 i {
+            color: var(--accent);
+        }
+
+        .tag-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            font-size: 0.83rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        /* Projects Section */
+        .projects-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 22px;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .project-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+
+        .project-cat {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 5px 10px;
+            border-radius: 999px;
+        }
+
+        .project-card h3 {
+            font-size: 1.18rem;
+            margin-bottom: 8px;
+        }
+
+        .project-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text);
+            padding: 7px 12px;
+            border-radius: 10px;
+            background: var(--input-bg);
+            transition: all 0.2s;
+        }
+
+        .project-link:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        /* Education Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 28px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--bg);
+            box-shadow: 0 0 0 2px var(--accent-border);
+        }
+
+        .edu-year {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.12rem;
+            margin-bottom: 4px;
+        }
+
+        .timeline-item p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+        }
+
+        /* Contact Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            color: var(--text);
+            padding: 20px;
+        }
+
+        .contact-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-card h4 {
+            font-size: 0.98rem;
+            margin-bottom: 2px;
+        }
+
+        .contact-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            word-break: break-word;
+        }
+
+        .copy-email-bar {
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 24px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 0;
+            margin-top: 30px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--text);
+            color: var(--bg);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-hover);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Private Workspace & Auth Views */
+        .auth-wrap {
+            display: none;
+            min-height: 100vh;
+            padding: 110px 20px 60px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-wrap.active {
+            display: flex;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 32px;
+            border-radius: 24px;
+            background: var(--card-solid);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .workspace {
+            display: none;
+            min-height: 100vh;
+            padding: 110px 0 70px;
+        }
+
+        .workspace.active {
+            display: block;
+        }
+
+        .workspace-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(270px, 340px);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .field {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--input-bg);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.94rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .field:focus {
+            border-color: var(--accent);
+        }
+
+        .muted {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .message {
+            font-size: 0.88rem;
+            margin: 10px 0 14px;
+            min-height: 20px;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .task-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .mini-stat {
+            background: var(--input-bg);
+            border-radius: 12px;
+            padding: 12px 10px;
+            text-align: center;
+        }
+
+        .mini-stat strong {
+            display: block;
+            font-size: 1.25rem;
+            color: var(--accent);
+        }
+
+        .mini-stat span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .task-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .task-row:last-child {
+            border-bottom: 0;
+        }
+
+        .task-row input[type="checkbox"] {
+            margin-top: 4px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .task-text {
+            flex: 1;
+            overflow-wrap: anywhere;
+        }
+
+        .task-row.done .task-text strong {
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .small-btn {
+            padding: 6px 11px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--danger);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .small-btn:hover {
+            background: rgba(220, 38, 38, 0.1);
+            border-color: var(--danger);
+        }
+
+        .setup-note {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: var(--text);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .bento-bio, .bento-highlight, .bento-stat {
+                grid-column: span 12;
+            }
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .menu-toggle {
+                display: inline-flex;
+            }
+            .workspace-pill span {
+                display: none;
+            }
+            .hero {
+                padding: 112px 0 64px;
+            }
+            section.portfolio-section {
+                padding: 58px 0;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="container nav-inner">
+            <a href="#top" class="logo nav-site-link">SAIFUR<span>.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#about" class="nav-site-link">About</a></li>
+                <li><a href="#skills" class="nav-site-link">Skills</a></li>
+                <li><a href="#projects" class="nav-site-link">Projects</a></li>
+                <li><a href="#education" class="nav-site-link">Education</a></li>
+                <li><a href="#contact" class="nav-site-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Switch Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="workspace-pill" id="openWorkspaceBtn" type="button" title="Personal Workspace">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Workspace</span>
+                </button>
+                <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <nav class="mobile-menu" id="mobileMenu">
+            <a href="#about" class="nav-site-link">About</a>
+            <a href="#skills" class="nav-site-link">Skills</a>
+            <a href="#projects" class="nav-site-link">Projects</a>
+            <a href="#education" class="nav-site-link">Education</a>
+            <a href="#contact" class="nav-site-link">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Main Public Portfolio -->
+    <div id="portfolioSite">
+        <!-- Hero Section -->
+        <section class="hero" id="top">
+            <div class="container hero-grid">
+                <div>
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        Google Student Ambassador '26 · #TeamGemini
+                    </div>
+                    <h1>Hi, I'm <span>Sk Saifur Rahaman</span></h1>
+                    <p class="hero-desc">
+                        B.Tech student in Electrical & Computer Engineering at MAKAUT. I build clean, practical web apps, automation tools, and cloud-backed systems that solve everyday problems.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn-primary">
+                            <i class="fa-solid fa-code"></i> View Projects
+                        </a>
+                        <a href="#contact" class="btn-secondary">
+                            <i class="fa-regular fa-paper-plane"></i> Get In Touch
+                        </a>
+                    </div>
+                    <div class="hero-socials">
+                        <span>Find me on:</span>
+                        <a href="https://github.com/saifur-X" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://x.com/SaifurrahamanMe" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://instagram.com/jamesrahaman.me" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="mailto:saifurrahaman.me@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="hero-card">
+                    <div class="avatar-row">
+                        <div class="avatar-monogram">SR</div>
+                        <div class="avatar-meta">
+                            <h3>Saifur Rahaman</h3>
+                            <p>ECE Undergrad &amp; Web Developer</p>
+                        </div>
+                    </div>
+                    <div class="snapshot-list">
+                        <div class="snapshot-item">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>B.Tech ECE · MAKAUT, West Bengal</span>
+                        </div>
+                        <div class="snapshot-item">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>Full-Stack JS, Python &amp; Supabase</span>
+                        </div>
+                        <div class="snapshot-item">
+                            <i class="fa-solid fa-award"></i>
+                            <span>Google Student Ambassador (2026)</span>
+                        </div>
+                        <div class="snapshot-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>West Bengal, India</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section (Bento Layout) -->
+        <section class="portfolio-section" id="about">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="section-kicker">About Me</div>
+                    <h2 class="section-title">Bridging engineering fundamentals with modern software</h2>
+                </div>
+
+                <div class="bento-grid">
+                    <div class="card bento-bio reveal">
+                        <h3 style="margin-bottom: 12px;">Who I Am</h3>
+                        <p class="muted" style="font-size: 0.96rem; line-height: 1.75;">
+                            I am an Electrical and Computer Engineering undergraduate passionate about building fast, accessible web applications and useful utility tools. From cloud-synced student portals and bilingual meal trackers to Python automation bots, I focus on lightweight interfaces and reliable free-tier architectures using GitHub, Vercel, and Supabase.
+                        </p>
+                    </div>
+
+                    <div class="card bento-highlight reveal">
+                        <h3 style="margin-bottom: 12px;"><i class="fa-solid fa-sparkles" style="color: var(--accent); margin-right: 6px;"></i> Current Focus</h3>
+                        <ul class="muted" style="padding-left: 18px; line-height: 1.95; font-size: 0.94rem;">
+                            <li>Full-stack web apps with Supabase &amp; Next.js</li>
+                            <li>Clean bilingual UI/UX &amp; PDF automation</li>
+                            <li>Core ECE coursework &amp; practical electronics</li>
+                            <li>Campus tech outreach with #TeamGemini</li>
+                        </ul>
+                    </div>
+
+                    <div class="card bento-stat reveal">
+                        <div class="stat-num">6+</div>
+                        <div class="stat-label">Live Web Apps, Tools &amp; Bots Built</div>
+                    </div>
+
+                    <div class="card bento-stat reveal">
+                        <div class="stat-num">100%</div>
+                        <div class="stat-label">Mobile-First &amp; Responsive Design Focus</div>
+                    </div>
+
+                    <div class="card bento-stat reveal">
+                        <div class="stat-num">2026</div>
+                        <div class="stat-label">Google Student Ambassador Cohort</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="portfolio-section" id="skills">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="section-kicker">Tech Stack</div>
+                    <h2 class="section-title">Tools &amp; technologies I work with</h2>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="card skill-group reveal">
+                        <h3><i class="fa-solid fa-palette"></i> Frontend &amp; UI</h3>
+                        <div class="tag-wrap">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">React</span>
+                            <span class="tag">Next.js</span>
+                            <span class="tag">Responsive UI</span>
+                        </div>
+                    </div>
+
+                    <div class="card skill-group reveal">
+                        <h3><i class="fa-solid fa-server"></i> Backend &amp; Automation</h3>
+                        <div class="tag-wrap">
+                            <span class="tag">Supabase</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">SQLite</span>
+                            <span class="tag">WebSockets</span>
+                            <span class="tag">Telegram Bot API</span>
+                            <span class="tag">jsPDF &amp; OCR</span>
+                        </div>
+                    </div>
+
+                    <div class="card skill-group reveal">
+                        <h3><i class="fa-solid fa-screwdriver-wrench"></i> Workflow &amp; Hardware</h3>
+                        <div class="tag-wrap">
+                            <span class="tag">Git &amp; GitHub</span>
+                            <span class="tag">Vercel</span>
+                            <span class="tag">Termux</span>
+                            <span class="tag">FFmpeg</span>
+                            <span class="tag">Basic Electrical</span>
+                            <span class="tag">Engineering Graphics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="portfolio-section" id="projects">
+            <div class="container">
+                <div class="projects-bar reveal">
+                    <div class="section-head" style="margin-bottom: 0;">
+                        <div class="section-kicker">Selected Work</div>
+                        <h2 class="section-title">Featured Projects</h2>
+                    </div>
+
+                    <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+                        <button class="filter-btn active" type="button" data-filter="all">All</button>
+                        <button class="filter-btn" type="button" data-filter="web">Web Apps</button>
+                        <button class="filter-btn" type="button" data-filter="tools">Tools</button>
+                        <button class="filter-btn" type="button" data-filter="python">Games &amp; Bots</button>
+                    </div>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <article class="card project-card reveal" data-category="web">
+                        <div>
+                            <div class="project-top">
+                                <div class="project-icon"><i class="fa-solid fa-school"></i></div>
+                                <span class="project-cat">Web App</span>
+                            </div>
+                            <h3>School Management System</h3>
+                            <p>Cloud-based Admin, Teacher, and Student portals with attendance tracking, marks entry, fee records, and automated marksheet &amp; ID card PDF generation.</p>
+                            <div class="tag-wrap">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Supabase</span>
+                                <span class="tag">Vercel</span>
+                                <span class="tag">PDF Export</span>
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/saifur-X/school-management" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <i class="fa-brands fa-github"></i> GitHub Repo
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="card project-card reveal" data-category="web">
+                        <div>
+                            <div class="project-top">
+                                <div class="project-icon"><i class="fa-solid fa-utensils"></i></div>
+                                <span class="project-cat">Web App</span>
+                            </div>
+                            <h3>Florida Residency Meal Tracker</h3>
+                            <p>Bilingual (English &amp; Bengali) student mess meal and expense manager featuring IST cutoff timers, dynamic UPI QR payments, OCR UTR detection, and PDF receipts.</p>
+                            <div class="tag-wrap">
+                                <span class="tag">Supabase</span>
+                                <span class="tag">Tesseract.js</span>
+                                <span class="tag">jsPDF</span>
+                                <span class="tag">UPI QR</span>
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://mess-saifur-x.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/saifur-X" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <i class="fa-brands fa-github"></i> Code
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="card project-card reveal" data-category="python">
+                        <div>
+                            <div class="project-top">
+                                <div class="project-icon"><i class="fa-solid fa-gamepad"></i></div>
+                                <span class="project-cat">Multiplayer Game</span>
+                            </div>
+                            <h3>Word Box — Word Fight Game</h3>
+                            <p>Two-player online and local grid-based word game with WebSocket multiplayer relay, a 3-tier AI bot, and a built-in Bengali word meaning engine.</p>
+                            <div class="tag-wrap">
+                                <span class="tag">HTML5</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">WebSockets</span>
+                                <span class="tag">AI Bot</span>
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/saifur-X" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <i class="fa-brands fa-github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="card project-card reveal" data-category="tools">
+                        <div>
+                            <div class="project-top">
+                                <div class="project-icon"><i class="fa-solid fa-file-lines"></i></div>
+                                <span class="project-cat">Student Tool</span>
+                            </div>
+                            <h3>WB College Front Page Generator</h3>
+                            <p>Assignment &amp; project cover page builder with West Bengal university presets (MAKAUT, CU, KU, and more), custom borders, auto-save, and vector PDF export.</p>
+                            <div class="tag-wrap">
+                                <span class="tag">HTML/CSS</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">LocalStorage</span>
+                                <span class="tag">Vector PDF</span>
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/saifur-X" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <i class="fa-brands fa-github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 5 -->
+                    <article class="card project-card reveal" data-category="tools">
+                        <div>
+                            <div class="project-top">
+                                <div class="project-icon"><i class="fa-solid fa-id-card"></i></div>
+                                <span class="project-cat">Productivity</span>
+                            </div>
+                            <h3>ProResume Builder</h3>
+                            <p>Zero-dependency multi-template resume builder with live A4 preview, JSON backup/restore, and crisp print-ready vector PDF export right from the browser.</p>
+                            <div class="tag-wrap">
+                                <span class="tag">Vanilla JS</span>
+                                <span class="tag">A4 Print CSS</span>
+                                <span class="tag">JSON Export</span>
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/saifur-X" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <i class="fa-brands fa-github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 6 -->
+                    <article class="card project-card reveal" data-category="python">
+                        <div>
+                            <div class="project-top">
+                                <div class="project-icon"><i class="fa-brands fa-telegram"></i></div>
+                                <span class="project-cat">Python Bot</span>
+                            </div>
+                            <h3>Telegram Image Utility Bot</h3>
+                            <p>Python bot supporting exact-KB binary-search compression, in-memory JPG/PNG/PDF conversion, auto-cropping, and SQLite-based admin user controls.</p>
+                            <div class="tag-wrap">
+                                <span class="tag">Python</span>
+                                <span class="tag">Pillow</span>
+                                <span class="tag">SQLite</span>
+                                <span class="tag">Telegram API</span>
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/saifur-X" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <i class="fa-brands fa-github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section class="portfolio-section" id="education">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="section-kicker">Academic Journey</div>
+                    <h2 class="section-title">Education</h2>
+                </div>
+
+                <div class="timeline">
+                    <div class="card timeline-item reveal">
+                        <span class="edu-year">2026 – Present</span>
+                        <h3>B.Tech in Electrical and Computer Engineering</h3>
+                        <p>Maulana Abul Kalam Azad University of Technology (MAKAUT), West Bengal</p>
+                    </div>
+
+                    <div class="card timeline-item reveal">
+                        <span class="edu-year">2025</span>
+                        <h3>Higher Secondary (Class XII)</h3>
+                        <p>Dharmadanga High School · West Bengal</p>
+                    </div>
+
+                    <div class="card timeline-item reveal">
+                        <span class="edu-year">2023</span>
+                        <h3>Madhyamik (Class X)</h3>
+                        <p>Baharagacchi High School · West Bengal</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="portfolio-section" id="contact">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="section-kicker">Contact</div>
+                    <h2 class="section-title">Let's build something together</h2>
+                    <p class="section-sub">Have a project idea, collaboration, or question? Reach out directly on any platform below.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <a href="mailto:saifurrahaman.me@gmail.com" class="card contact-card reveal">
+                        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>saifurrahaman.me@gmail.com</p>
+                        </div>
+                    </a>
+
+                    <a href="tel:+918597397756" class="card contact-card reveal">
+                        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 8597397756</p>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/saifur-X" target="_blank" rel="noopener noreferrer" class="card contact-card reveal">
+                        <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+                        <div>
+                            <h4>GitHub</h4>
+                            <p>@saifur-X</p>
+                        </div>
+                    </a>
+
+                    <a href="https://x.com/SaifurrahamanMe" target="_blank" rel="noopener noreferrer" class="card contact-card reveal">
+                        <div class="contact-icon"><i class="fa-brands fa-x-twitter"></i></div>
+                        <div>
+                            <h4>X (Twitter)</h4>
+                            <p>@SaifurrahamanMe</p>
+                        </div>
+                    </a>
+
+                    <a href="https://instagram.com/jamesrahaman.me" target="_blank" rel="noopener noreferrer" class="card contact-card reveal">
+                        <div class="contact-icon"><i class="fa-brands fa-instagram"></i></div>
+                        <div>
+                            <h4>Instagram</h4>
+                            <p>@jamesrahaman.me</p>
+                        </div>
+                    </a>
+
+                    <a href="https://facebook.com/jamesrahaman.me" target="_blank" rel="noopener noreferrer" class="card contact-card reveal">
+                        <div class="contact-icon"><i class="fa-brands fa-facebook-f"></i></div>
+                        <div>
+                            <h4>Facebook</h4>
+                            <p>@jamesrahaman.me</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="card copy-email-bar reveal">
+                    <div>
+                        <h4 style="margin-bottom: 2px;">Prefer quick email copy?</h4>
+                        <p class="muted">saifurrahaman.me@gmail.com</p>
+                    </div>
+                    <button class="btn-primary" id="copyEmailBtn" type="button">
+                        <i class="fa-regular fa-copy"></i> Copy Email
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container footer-inner">
+                <p>&copy; 2026 Sk Saifur Rahaman. Built with care.</p>
+                <a href="#top" class="muted" style="text-decoration: none; font-weight: 600;">Back to top ↑</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Auth View (Supabase Login / Sign-up) -->
+    <main id="authView" class="auth-wrap">
+        <div class="auth-card">
+            <p class="section-kicker" style="margin-bottom: 10px;"><i class="fa-solid fa-shield-halved"></i> Private Workspace</p>
+            <h2 id="authHeading" style="margin-bottom: 6px;">Login to your account</h2>
+            <p class="muted" id="authSubheading" style="margin-bottom: 20px;">Sign in to access your personal tasks and notes.</p>
+
+            <form id="authForm">
+                <label class="field-label" for="authEmail">Email address</label>
+                <input class="field" id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+                <label class="field-label" for="authPassword">Password</label>
+                <input class="field" id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+
+                <button class="btn-primary" id="authSubmit" type="submit" style="width: 100%; margin-top: 4px;">Login</button>
+            </form>
+
+            <p class="message" id="authMessage" role="status"></p>
+
+            <p class="muted" style="text-align: center;">
+                <span id="authSwitchText">New here?</span>
+                <a href="#" id="authSwitch" style="color: var(--accent); font-weight: 600; text-decoration: none;">Create an account</a>
+            </p>
+
+            <button class="btn-secondary" id="backToSiteBtn" type="button" style="width: 100%; margin-top: 16px;">
+                <i class="fa-solid fa-arrow-left"></i> Back to Portfolio
+            </button>
+        </div>
+    </main>
+
+    <!-- Authenticated Personal Workspace -->
+    <main id="workspaceView" class="workspace">
+        <div class="container">
+            <div class="workspace-head">
+                <div>
+                    <p class="section-kicker">Your Private Space</p>
+                    <h1 style="font-size: clamp(1.75rem, 3.5vw, 2.4rem); margin-bottom: 4px;">Personal Workspace</h1>
+                    <p class="muted">Keep your personal tasks and notes synced across devices.</p>
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn-secondary" id="workspaceBackBtn" type="button">
+                        <i class="fa-solid fa-arrow-left"></i> Portfolio
+                    </button>
+                    <button class="btn-secondary" id="logoutBtn" type="button">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <div id="supabaseSetupWarning" class="setup-note" style="display: none;">
+                Supabase is not configured yet. Add your Supabase Project URL and publishable/anon key in the script below.
+            </div>
+
+            <div class="workspace-grid">
+                <section class="card">
+                    <h2 style="font-size: 1.3rem; margin-bottom: 4px;">My Tasks</h2>
+                    <p class="muted" style="margin-bottom: 18px;">Saved securely to your Supabase account.</p>
+
+                    <form id="taskForm">
+                        <label class="field-label" for="taskTitle">Task title</label>
+                        <input class="field" id="taskTitle" maxlength="180" placeholder="e.g. Finish ECE lab report" required>
+
+                        <label class="field-label" for="taskNotes">Notes (optional)</label>
+                        <textarea class="field" id="taskNotes" rows="3" maxlength="3000" placeholder="Add details..."></textarea>
+
+                        <button class="btn-primary" type="submit">
+                            <i class="fa-solid fa-plus"></i> Add Task
+                        </button>
+                    </form>
+
+                    <p id="taskMessage" class="message" role="status"></p>
+                    <div id="taskList"><p class="muted">Login to load your tasks.</p></div>
+                </section>
+
+                <aside style="display: flex; flex-direction: column; gap: 18px;">
+                    <div class="card">
+                        <h3 style="font-size: 1.05rem; margin-bottom: 8px;">
+                            <i class="fa-solid fa-user-lock" style="color: var(--accent); margin-right: 6px;"></i> Account
+                        </h3>
+                        <p class="muted" style="font-size: 0.84rem;">Signed in as</p>
+                        <p id="currentUserEmail" style="font-weight: 600; overflow-wrap: anywhere; margin-top: 2px;">—</p>
+
+                        <div class="task-stats">
+                            <div class="mini-stat">
+                                <strong id="statTotal">0</strong>
+                                <span>Total</span>
+                            </div>
+                            <div class="mini-stat">
+                                <strong id="statPending">0</strong>
+                                <span>Pending</span>
+                            </div>
+                            <div class="mini-stat">
+                                <strong id="statDone">0</strong>
+                                <span>Done</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="font-size: 1.05rem; margin-bottom: 10px;">
+                            <i class="fa-solid fa-lightbulb" style="color: var(--accent); margin-right: 6px;"></i> Quick Tips
+                        </h3>
+                        <ul class="muted" style="padding-left: 18px; line-height: 1.9; font-size: 0.88rem;">
+                            <li>Check a task to mark it complete</li>
+                            <li>Add optional notes for links or steps</li>
+                            <li>Access tasks from any device after login</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        /* ---------------- THEME TOGGLE ---------------- */
+        const rootEl = document.documentElement;
+        const themeToggle = document.getElementById("themeToggle");
+
+        function applyTheme(theme) {
+            rootEl.setAttribute("data-theme", theme);
+            localStorage.setItem("portfolio-theme", theme);
+            themeToggle.innerHTML = theme === "dark"
+                ? '<i class="fa-solid fa-sun"></i>'
+                : '<i class="fa-solid fa-moon"></i>';
+        }
+
+        const savedTheme = localStorage.getItem("portfolio-theme") ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener("click", () => {
+            const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            applyTheme(next);
+        });
+
+        /* ---------------- MOBILE MENU ---------------- */
+        const menuToggle = document.getElementById("menuToggle");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = mobileMenu.classList.toggle("open");
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+        });
+
+        /* ---------------- TOAST HELPER ---------------- */
+        const toastEl = document.getElementById("toast");
+        let toastTimer = null;
+
+        function showToast(text) {
+            toastEl.textContent = text;
+            toastEl.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+        }
+
+        /* ---------------- COPY EMAIL ---------------- */
+        document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText("saifurrahaman.me@gmail.com");
+                showToast("Email copied to clipboard!");
+            } catch {
+                showToast("saifurrahaman.me@gmail.com");
+            }
+        });
+
+        /* ---------------- PROJECT FILTERS ---------------- */
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const projectCards = document.querySelectorAll(".project-card");
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                const filter = btn.dataset.filter;
+                projectCards.forEach(card => {
+                    const match = filter === "all" || card.dataset.category === filter;
+                    card.classList.toggle("hidden", !match);
+                });
+            });
+        });
+
+        /* ---------------- SCROLL REVEAL ---------------- */
+        const revealEls = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            revealEls.forEach(el => observer.observe(el));
+        } else {
+            revealEls.forEach(el => el.classList.add("visible"));
+        }
+
+        /* ---------------- SUPABASE PERSONAL WORKSPACE ---------------- */
+        const SUPABASE_URL = "https://ryhoszohxvrerafpojog.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_3ISFf9omawJHdOkPDQ4RPg_7aRgF8AW";
+
+        const portfolioSite = document.getElementById("portfolioSite");
+        const authView = document.getElementById("authView");
+        const workspaceView = document.getElementById("workspaceView");
+        const authForm = document.getElementById("authForm");
+        const authMessage = document.getElementById("authMessage");
+        const taskMessage = document.getElementById("taskMessage");
+        const taskList = document.getElementById("taskList");
+        const authSubmit = document.getElementById("authSubmit");
+
+        let isSignUp = false;
+        let supabaseClient = null;
+        let currentUser = null;
+
+        function supabaseReady() {
+            return SUPABASE_URL.startsWith("https://") &&
+                !SUPABASE_URL.includes("YOUR_SUPABASE") &&
+                SUPABASE_ANON_KEY.length > 20 &&
+                !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
+        }
+
+        if (supabaseReady() && window.supabase) {
+            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+
+        function showView(view) {
+            portfolioSite.style.display = view === "site" ? "block" : "none";
+            authView.classList.toggle("active", view === "auth");
+            workspaceView.classList.toggle("active", view === "workspace");
+            mobileMenu.classList.remove("open");
+            menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            if (view !== "site") window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Fix: Clicking any portfolio nav link returns to site view cleanly
+        document.querySelectorAll(".nav-site-link").forEach(link => {
+            link.addEventListener("click", () => {
+                showView("site");
+            });
+        });
+
+        function openAuth() {
+            showView("auth");
+            authMessage.textContent = "";
+            document.getElementById("authHeading").textContent = isSignUp ? "Create your account" : "Login to your account";
+            document.getElementById("authSubheading").textContent = isSignUp
+                ? "Create a private account for your personal workspace."
+                : "Sign in to access your personal tasks and notes.";
+            authSubmit.textContent = isSignUp ? "Create account" : "Login";
+            document.getElementById("authSwitchText").textContent = isSignUp ? "Already have an account?" : "New here?";
+            document.getElementById("authSwitch").textContent = isSignUp ? "Login" : "Create an account";
+            document.getElementById("authPassword").autocomplete = isSignUp ? "new-password" : "current-password";
+            if (!supabaseClient) {
+                authMessage.textContent = "Setup required: add your Supabase URL and key first.";
+            }
+        }
+
+        document.getElementById("openWorkspaceBtn").addEventListener("click", async () => {
+            if (supabaseClient) {
+                const { data } = await supabaseClient.auth.getSession();
+                if (data.session) {
+                    currentUser = data.session.user;
+                    await showWorkspace();
+                    return;
+                }
+            }
+            openAuth();
+        });
+
+        document.getElementById("backToSiteBtn").addEventListener("click", () => showView("site"));
+        document.getElementById("workspaceBackBtn").addEventListener("click", () => showView("site"));
+
+        document.getElementById("authSwitch").addEventListener("click", e => {
+            e.preventDefault();
+            isSignUp = !isSignUp;
+            openAuth();
+        });
+
+        authForm.addEventListener("submit", async e => {
+            e.preventDefault();
+            if (!supabaseClient) {
+                authMessage.textContent = "Supabase setup incomplete.";
+                return;
+            }
+            const email = document.getElementById("authEmail").value.trim();
+            const password = document.getElementById("authPassword").value;
+            authSubmit.disabled = true;
+            authSubmit.textContent = "Please wait...";
+            authMessage.textContent = "";
+            try {
+                const result = isSignUp
+                    ? await supabaseClient.auth.signUp({ email, password })
+                    : await supabaseClient.auth.signInWithPassword({ email, password });
+                if (result.error) throw result.error;
+                if (isSignUp && !result.data.session) {
+                    authMessage.textContent = "Account created. Check your email to confirm it, then login.";
+                } else {
+                    currentUser = result.data.user || result.data.session?.user;
+                    await showWorkspace();
+                }
+            } catch (err) {
+                authMessage.textContent = err.message || "Authentication failed. Please try again.";
+            } finally {
+                authSubmit.disabled = false;
+                authSubmit.textContent = isSignUp ? "Create account" : "Login";
+            }
+        });
+
+        async function showWorkspace() {
+            if (!currentUser && supabaseClient) {
+                const { data } = await supabaseClient.auth.getUser();
+                currentUser = data.user;
+            }
+            if (!currentUser) {
+                openAuth();
+                return;
+            }
+            document.getElementById("currentUserEmail").textContent = currentUser.email || "Signed in";
+            showView("workspace");
+            document.getElementById("supabaseSetupWarning").style.display = supabaseClient ? "none" : "block";
+            await loadTasks();
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", async () => {
+            if (supabaseClient) await supabaseClient.auth.signOut();
+            currentUser = null;
+            showView("site");
+            showToast("Logged out");
+        });
+
+        function updateStats(tasks) {
+            const total = tasks.length;
+            const done = tasks.filter(t => t.is_done).length;
+            document.getElementById("statTotal").textContent = total;
+            document.getElementById("statDone").textContent = done;
+            document.getElementById("statPending").textContent = total - done;
+        }
+
+        async function loadTasks() {
+            if (!supabaseClient || !currentUser) {
+                taskList.innerHTML = '<p class="muted">Configure Supabase and sign in to save/load tasks.</p>';
+                return;
+            }
+            taskList.innerHTML = '<p class="muted">Loading tasks...</p>';
+            const { data, error } = await supabaseClient
+                .from("personal_tasks")
+                .select("id,title,notes,is_done,created_at")
+                .eq("user_id", currentUser.id)
+                .order("created_at", { ascending: false });
+
+            if (error) {
+                taskList.innerHTML = '<p class="muted">Could not load tasks. Verify your personal_tasks table and RLS policies.</p>';
+                taskMessage.textContent = error.message;
+                return;
+            }
+
+            taskMessage.textContent = "";
+            updateStats(data);
+
+            if (!data.length) {
+                taskList.innerHTML = '<p class="muted">No tasks yet. Add your first task above.</p>';
+                return;
+            }
+
+            taskList.replaceChildren();
+            data.forEach(task => {
+                const row = document.createElement("div");
+                row.className = "task-row" + (task.is_done ? " done" : "");
+
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = task.is_done;
+                checkbox.setAttribute("aria-label", "Mark task complete");
+                checkbox.addEventListener("change", () => updateTask(task.id, { is_done: checkbox.checked }));
+
+                const body = document.createElement("div");
+                body.className = "task-text";
+                const title = document.createElement("strong");
+                title.textContent = task.title;
+                body.append(title);
+
+                if (task.notes) {
+                    const notes = document.createElement("p");
+                    notes.className = "muted";
+                    notes.style.whiteSpace = "pre-wrap";
+                    notes.style.marginTop = "4px";
+                    notes.textContent = task.notes;
+                    body.append(notes);
+                }
+
+                const del = document.createElement("button");
+                del.className = "small-btn";
+                del.type = "button";
+                del.textContent = "Delete";
+                del.addEventListener("click", () => deleteTask(task.id));
+
+                row.append(checkbox, body, del);
+                taskList.append(row);
+            });
+        }
+
+        document.getElementById("taskForm").addEventListener("submit", async e => {
+            e.preventDefault();
+            if (!supabaseClient || !currentUser) {
+                taskMessage.textContent = "Please login first.";
+                return;
+            }
+            const title = document.getElementById("taskTitle").value.trim();
+            const notes = document.getElementById("taskNotes").value.trim();
+            if (!title) return;
+
+            const { error } = await supabaseClient.from("personal_tasks").insert({
+                user_id: currentUser.id,
+                title,
+                notes,
+                is_done: false
+            });
+
+            if (error) {
+                taskMessage.textContent = error.message;
+                return;
+            }
+            e.target.reset();
+            taskMessage.textContent = "";
+            showToast("Task saved");
+            await loadTasks();
+        });
+
+        async function updateTask(id, changes) {
+            const { error } = await supabaseClient
+                .from("personal_tasks")
+                .update(changes)
+                .eq("id", id)
+                .eq("user_id", currentUser.id);
+            if (error) taskMessage.textContent = error.message;
+            await loadTasks();
+        }
+
+        async function deleteTask(id) {
+            if (!confirm("Delete this task?")) return;
+            const { error } = await supabaseClient
+                .from("personal_tasks")
+                .delete()
+                .eq("id", id)
+                .eq("user_id", currentUser.id);
+            if (error) taskMessage.textContent = error.message;
+            else showToast("Task deleted");
+            await loadTasks();
+        }
+
+        async function restoreSession() {
+            if (!supabaseClient) return;
+            const { data } = await supabaseClient.auth.getSession();
+            if (data.session) currentUser = data.session.user;
+            supabaseClient.auth.onAuthStateChange((_event, session) => {
+                currentUser = session?.user || null;
+            });
+        }
+        restoreSession();
+    </script>
+</body>
+</html>
